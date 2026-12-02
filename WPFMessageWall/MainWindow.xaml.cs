@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.ComponentModel;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -16,9 +17,20 @@ namespace WPFMessageWall
     /// </summary>
     public partial class MainWindow : Window
     {
+        BindingList<string> messages = new();
+
         public MainWindow()
         {
             InitializeComponent();
+
+            messageList.ItemsSource = messages;
+        }
+
+        private void addMessage_Click(object sender, RoutedEventArgs e)
+        {
+            messages.Add(messageText.Text);
+            messageText.Text = "";
+            messageText.Focus();
         }
     }
 }

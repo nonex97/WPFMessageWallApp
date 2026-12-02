@@ -5,8 +5,38 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WPFMessageWall"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        FontSize="22"
+        Foreground="White"
+        Title="Message Board" Height="450" Width="800">
+    <Grid Background="{DynamicResource {x:Static SystemColors.ControlDarkDarkBrushKey}}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="*" />  <!--* means take rest of the space-->
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <!--makes the middle where we have content centered-->
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Orientation="Horizontal" Grid.Column="1" Grid.Row="0" Margin="0 20 0 10">
+            <TextBlock Margin="0 0 5 0">Message:</TextBlock>
+            <TextBox x:Name="messageText" MinWidth="200" MaxWidth="300" TabIndex="1" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <Button x:Name="addMessage"  Grid.Column="1" Grid.Row="1" Padding="0 5"
+                Click="addMessage_Click" TabIndex="2">Add Message</Button>
+        
+        <ListBox x:Name="messageList" Grid.Column="1" Grid.Row="2" Margin="0 20 0 0" MinHeight="100" MaxWidth="300">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding}" />
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
 
     </Grid>
 </Window>
